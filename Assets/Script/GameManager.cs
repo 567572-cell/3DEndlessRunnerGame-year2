@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
 
         finalScoreText.text = "Score: " + score;
         highScoreText.text = "High Score: " + highScore;
-        Invoke("ShowGameOver", 1f);   // wait 1 second so you can see the player fall over
+        Invoke("ShowGameOver", 1f);   
     }
 
     void ShowGameOver()
@@ -68,7 +68,7 @@ public class GameManager : MonoBehaviour
         if (gameOverSound != null) gameOverSound.Play();
     }
 
-    // These are linked to the buttons in the Inspector (On Click)
+    
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -85,10 +85,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
     }
 
-    public void RestartPauseMenu()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
+
 
     public void Resume()
     {
