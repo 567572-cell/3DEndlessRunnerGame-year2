@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public TMP_Text finalScoreText;
     public TMP_Text highScoreText;
+    public GameObject pausePanel;
 
     public AudioSource music;
     public AudioSource gameOverSound;
@@ -76,5 +77,22 @@ public class GameManager : MonoBehaviour
     public void MainMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void Pause()
+    {
+        pausePanel.SetActive(true);
+        Time.timeScale = 0;
+    }
+
+    public void RestartPauseMenu()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void Resume()
+    {
+        pausePanel.SetActive(false);
+        Time.timeScale = 1;
     }
 }

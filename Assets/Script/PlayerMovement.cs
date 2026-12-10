@@ -53,8 +53,6 @@ public class PlayerMovement : MonoBehaviour
    
         moveAction = InputSystem.actions.FindAction("Move");
         jumpAction = InputSystem.actions.FindAction("Jump");
-
-
     }
 
     private void OnMove(InputValue movementValue)
@@ -124,7 +122,6 @@ public class PlayerMovement : MonoBehaviour
         
 
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, movementSpeed);   
-
       
     }
     private void OnTriggerEnter(Collider other)
@@ -151,12 +148,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpHeight, rb.linearVelocity.z);   
             if (anim != null) anim.SetTrigger(jumpTrigger);   
         }
-
-
-        
-
-        
-        
     }
 
     bool IsGrounded()
