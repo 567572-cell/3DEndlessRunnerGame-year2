@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     public TMP_Text finalScoreText;
     public TMP_Text highScoreText;
 
+    public AudioSource music;
+    public AudioSource gameOverSound;
+
     int bananas = 0;
     int score = 0;
     float startZ;
@@ -60,6 +63,8 @@ public class GameManager : MonoBehaviour
     void ShowGameOver()
     {
         gameOverPanel.SetActive(true);
+        if (music != null) music.Stop();
+        if (gameOverSound != null) gameOverSound.Play();
     }
 
     // These are linked to the buttons in the Inspector (On Click)

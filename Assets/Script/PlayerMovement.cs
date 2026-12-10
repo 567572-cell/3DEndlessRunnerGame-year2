@@ -1,4 +1,4 @@
-what using System;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,6 +40,10 @@ public class PlayerMovement : MonoBehaviour
     Vector2 touchStart;
     bool swipeUsed = true;
     bool swipeLeft, swipeRight, swipeUp, swipeDown;
+
+    public AudioSource runSound;
+    public AudioSource pickupSound;
+    public AudioSource hitSound;
 
     void Start()
     {
@@ -134,6 +138,7 @@ public class PlayerMovement : MonoBehaviour
         if (other.gameObject.CompareTag("Banana"))
         {
             gameManager.AddBanana();
+            if (pickupSound != null) pickupSound.Play();
             Destroy(other.gameObject);
         }
     }
@@ -142,7 +147,7 @@ public class PlayerMovement : MonoBehaviour
     {
         
         if ((jumpAction.WasPressedThisFrame() || swipeUp) && IsGrounded())   
-
+        {
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpHeight, rb.linearVelocity.z);   
             if (anim != null) anim.SetTrigger(jumpTrigger);   
         }
@@ -196,6 +201,8 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;  
         if (anim != null) anim.SetTrigger(dieTrigger);
+        if (runSound != null) runSound.Stop();
+        if (hitSound != null) hitSound.Play();
         gameManager.GameOver();
     }
 
