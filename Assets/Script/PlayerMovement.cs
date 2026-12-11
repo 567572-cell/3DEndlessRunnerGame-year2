@@ -70,10 +70,7 @@ public class PlayerMovement : MonoBehaviour
 
         ReadSwipe();  
         Move();
-       
         jump();
-       
-
         slide();   
 
         if (anim != null) anim.SetBool(groundedBool, IsGrounded());   
